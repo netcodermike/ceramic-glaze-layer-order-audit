@@ -1,0 +1,51 @@
+{
+  "plan": [
+    "Base",
+    "Mist",
+    "Band",
+    "Mist",
+    "Seal"
+  ],
+  "pieces": [
+    {
+      "id": "Tile-07",
+      "layers": [
+        "Base",
+        "Mist",
+        "Band",
+        "Mist",
+        "Seal"
+      ]
+    },
+    {
+      "id": "Tile-12",
+      "layers": [
+        "Base",
+        "Band",
+        "Mist",
+        "Seal"
+      ]
+    },
+    {
+      "id": "Tile-14",
+      "layers": [
+        "Base",
+        "Band",
+        "Mist",
+        "Mist",
+        "Seal",
+        "Stamp"
+      ]
+    },
+    {
+      "id": "Tile-19",
+      "layers": [
+        "Seal",
+        "Mist",
+        "Band",
+        "Mist",
+        "Base"
+      ]
+    }
+  ]
+}
