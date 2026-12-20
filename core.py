@@ -50,7 +50,7 @@ def analyze(data):
         displaced = (expected & counts).total() - ordered
         pieces.append(dict(id=name, missing=dict(missing), extra=dict(extra), order_displaced=displaced,
                            exact=not missing and not extra and displaced == 0))
-    return {"plan": plan, "pieces": pieces}
+    return {"review_ids": [row["id"] for row in pieces if not row["exact"]], "plan": plan, "pieces": pieces}
 
 
 def marked(counter):
@@ -65,4 +65,5 @@ def render(report):
             f'{piece["id"]:<13} {state}',
             f'  absent: {marked(piece["missing"])}  |  extra: {marked(piece["extra"])}',
         ])
+    lines.append(f'Review ids: {report["review_ids"]}')
     return "\n".join(lines)

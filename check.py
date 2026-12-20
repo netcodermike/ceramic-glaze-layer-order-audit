@@ -39,3 +39,22 @@ rejects({"plan": [""], "pieces": []})
 rejects({"plan": ["a"], "pieces": [{"id": "x", "layers": []}, {"id": "x", "layers": []}]})
 
 print("Synthetic sample and edge cases passed.")
+
+root = Path(__file__).resolve().parent
+with TemporaryDirectory() as directory:
+    path = Path(directory) / "case.json"
+    data = json.loads((root / "sample.json").read_text(encoding="utf-8"))
+    data.update({'plan': ['a', 'b'], 'pieces': [{'id': 'X', 'layers': ['b', 'a']}]})
+    path.write_text(json.dumps(data), encoding="utf-8-sig")
+    args = [sys.executable, "app.py"] + [str(path)]
+    text = subprocess.check_output(args, cwd=root, timeout=30)
+    assert b"Review ids:" in text
+    args.append("--json")
+    actual = json.loads(subprocess.check_output(args, cwd=root, timeout=30))
+    assert actual["review_ids"] == ['X'], actual
+
+    data.update({'pieces': []})
+    path.write_text(json.dumps(data), encoding="utf-8")
+    bad = subprocess.run(args, cwd=root, capture_output=True, timeout=30)
+    assert bad.returncode == 2 and bad.stderr and not bad.stdout, bad
+print("review_ids and input validation passed.")
